@@ -1,20 +1,23 @@
-import { PRODUCTS, type Product, type ProductKey } from './data';
+import { PRODUCTS, type Lang, type Product, type ProductKey, type Slot } from './data';
 
 const DAY = 864e5;
-export const KEY = 'bw-companion-v2';
+export const KEY = 'bw-companion-v4';
 export const BUFFER_DAYS = 4;
+export const RING_DAYS = 90;
 
-export type Adherence = 'yes' | 'mostly' | 'no';
-export interface Check { week: number; score: number; adh?: Adherence }
+export type Verdict = 'less' | 'same' | 'more';
+export interface Session { date: string; slot: Slot }
 export interface State {
   product: ProductKey;
   start: string;
-  freq: number; // days per week
-  packDays: number; // days of use in one pack (estimate)
+  packDays: number;
   packOpened: string;
-  logs: string[];
-  checks: Check[];
+  sessions: Session[];
+  checks: Record<number, Verdict>;
+  times: Partial<Record<Slot, string>>;
+  voice: 'off' | Lang;
   sample: boolean;
+  installSeen?: boolean;
 }
 
 export const iso = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -23,14 +26,26 @@ export const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number)
 export const daysBetween = (a: string, b: string) => Math.round((parse(b).getTime() - parse(a).getTime()) / DAY);
 export const addDays = (s: string, n: number) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
 export const fmt = (s: string) => parse(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+export const fmtDay = (s: string) => parse(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+export const to12 = (t?: string) => {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  return `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+};
+
+export const currentSlot = (p: Product, hour = new Date().getHours()): Slot =>
+  p.slots.length === 2 ? (hour < 15 ? 'am' : 'pm') : 'day';
 
 /* storage with in-memory fallback */
 let mem: State | null = null;
 export const load = (): State | null => {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as State;
-  } catch { /* ignore */ }
+    if (raw) {
+      const s = JSON.parse(raw) as State;
+      if (s && PRODUCTS[s.product]) return s;
+    }
+  } catch { /* storage blocked or bad JSON */ }
   return mem;
 };
 export const save = (s: State | null) => {
@@ -38,84 +53,122 @@ export const save = (s: State | null) => {
   try {
     if (s) localStorage.setItem(KEY, JSON.stringify(s));
     else localStorage.removeItem(KEY);
-  } catch { /* ignore */ }
+  } catch { /* in-memory only */ }
 };
+
+export const fresh = (product: ProductKey, start: string): State => {
+  const p = PRODUCTS[product];
+  const times: Partial<Record<Slot, string>> = {};
+  for (const s of p.slots) times[s] = p.reminder[s];
+  return { product, start, packDays: p.packDays, packOpened: start, sessions: [], checks: {}, times, voice: 'off', sample: false };
+};
+
+export type DayMark = 'full' | 'part' | 'miss' | 'today' | 'future';
 
 export interface Stats {
   p: Product;
   day: number;
   week: number;
-  used: number;
-  left: number;
   daysLeft: number;
+  fraction: number;
   reorder: string;
-  thisWeek: number;
-  goal: number;
-  rated: boolean;
-  loggedToday: boolean;
-  streak: number;
+  doneToday: Slot[];
+  slotNow: Slot;
+  weekDone: number;
+  weekGoal: number;
+  ring: DayMark[];
+  adherence: number; // 0..1 over days so far
+  phase: string;
+  quiet: boolean;
+  checkedThisWeek: boolean;
+  nextSunday: number; // days until the weekly check is due (0 = today)
+  verdictLine: string;
+  verdictTone: 'good' | 'neutral' | 'ask';
+  lastVerdict?: Verdict;
 }
 
-export function stats(S: State): Stats {
+export function stats(S: State, now = new Date()): Stats {
   const p = PRODUCTS[S.product];
-  const t = today();
+  const t = iso(now);
   const day = Math.max(1, daysBetween(S.start, t) + 1);
   const week = Math.ceil(day / 7);
-  const perDay = S.freq / 7;
-  const sinceOpen = S.logs.filter((x) => x >= S.packOpened && x <= t).length;
   const elapsed = Math.max(0, daysBetween(S.packOpened, t));
-  const est = Math.round(elapsed * perDay);
-  const used = Math.min(S.packDays, Math.max(sinceOpen, est));
-  const left = S.packDays - used;
-  const daysLeft = Math.max(0, Math.floor(left / perDay));
+  const daysLeft = Math.max(0, S.packDays - elapsed);
+  const fraction = Math.max(0, Math.min(1, daysLeft / S.packDays));
   const reorder = addDays(t, Math.max(0, daysLeft - BUFFER_DAYS));
-  const thisWeek = S.logs.filter((x) => daysBetween(x, t) >= 0 && daysBetween(x, t) < 7).length;
-  const set = new Set(S.logs);
-  let streak = 0;
-  let cur = set.has(t) ? t : addDays(t, -1);
-  while (set.has(cur)) { streak++; cur = addDays(cur, -1); }
+  const of = p.slots.length;
+  const count = (date: string) => Math.min(of, new Set(S.sessions.filter((s) => s.date === date).map((s) => s.slot)).size);
+  const doneToday = S.sessions.filter((s) => s.date === t).map((s) => s.slot);
+  let weekDone = 0;
+  for (let i = 0; i < 7; i++) weekDone += count(addDays(t, -i));
+
+  const ring: DayMark[] = Array.from({ length: RING_DAYS }, (_, i) => {
+    const d = addDays(S.start, i);
+    if (i + 1 > day) return 'future';
+    const c = count(d);
+    if (i + 1 === day) return c >= of ? 'full' : c > 0 ? 'part' : 'today';
+    return c >= of ? 'full' : c > 0 ? 'part' : 'miss';
+  });
+  const past = Math.min(day, RING_DAYS);
+  let sum = 0;
+  for (let i = 0; i < past; i++) sum += count(addDays(S.start, i)) / of;
+  const adherence = past ? sum / past : 0;
+
+  const row = p.phase.find((r) => week >= r[0] && week <= r[1]) ?? p.phase[p.phase.length - 1];
+  const dow = now.getDay();
+  const v = verdict(S, week, p);
   return {
-    p, day, week, used, left, daysLeft, reorder, thisWeek,
-    goal: S.freq,
-    rated: S.checks.some((c) => c.week === week && c.score > 0),
-    loggedToday: set.has(t),
-    streak,
+    p, day, week, daysLeft, fraction, reorder, doneToday, slotNow: currentSlot(p, now.getHours()),
+    weekDone, weekGoal: 7 * of, ring, adherence, phase: row[2], quiet: week >= 3 && week <= 8,
+    checkedThisWeek: !!S.checks[week], nextSunday: (7 - dow) % 7,
+    verdictLine: v.line, verdictTone: v.tone, lastVerdict: v.last,
   };
 }
 
-export function phaseMessage(p: Product, week: number) {
-  const row = p.timeline.find((r) => week >= r[0] && week <= r[1]) ?? p.timeline[p.timeline.length - 1];
-  return row[2];
+/** Plain-language read of the weekly "less / same / more" answers. */
+export function verdict(S: State, week: number, p: Product): { line: string; tone: 'good' | 'neutral' | 'ask'; title: string; last?: Verdict } {
+  const ws = Object.keys(S.checks).map(Number).sort((a, b) => a - b);
+  if (!ws.length) return { title: 'Your first check', line: `Take a photo and answer one question each Sunday. In a few weeks you will see the trend.`, tone: 'neutral' };
+  const last = S.checks[ws[ws.length - 1]];
+  let run = 0;
+  for (let i = ws.length - 1; i >= 0 && S.checks[ws[i]] === 'less'; i--) run++;
+  const word = p.concern;
+  if (run >= 2) return { title: "It's working.", line: `${cap(word)} has been less for ${run} weeks running. Keep going exactly as you are.`, tone: 'good', last };
+  if (last === 'less') return { title: 'A good sign.', line: `Less ${word} this week. One more week like this and it is a trend.`, tone: 'good', last };
+  if (last === 'more') return week >= 6
+    ? { title: 'Worth a word.', line: `You marked more ${word}. A quick chat with a Bodywise expert beats guessing.`, tone: 'ask', last }
+    : { title: 'Early days.', line: `Early weeks can look worse before they look better. If it keeps going this way, ask an expert.`, tone: 'neutral', last };
+  if (week <= 8) return { title: 'Same is normal.', line: `Same is the honest answer before month 2 or 3. Keep the routine and keep the photos coming.`, tone: 'neutral', last };
+  return { title: 'Time to ask.', line: `Still the same after 2 months. This is a good moment to ask a Bodywise expert.`, tone: 'ask', last };
+}
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+export function summary(S: State, st: Stats): string {
+  const p = st.p;
+  const ws = Object.keys(S.checks).map(Number).sort((a, b) => a - b);
+  const lastThree = ws.slice(-3).map((w) => `W${w} ${S.checks[w]}`).join(', ');
+  return [
+    `${p.name}, week ${st.week}`,
+    `Routine done on ${Math.round(st.adherence * 100)}% of days`,
+    `${cap(p.concern)}: ${lastThree || 'no weekly checks yet'}`,
+    `Started ${fmt(S.start)}`,
+  ].join('\n');
 }
 
-export function insight(S: State, week: number): string {
-  const cs = [...S.checks].sort((a, b) => a.week - b.week);
-  if (!cs.length) return '';
-  const first = cs[0], last = cs[cs.length - 1];
-  const missed = cs.filter((c) => c.adh === 'no').length;
-  if (cs.length > 1 && last.score > first.score)
-    return `Rising. You went from ${first.score} to ${last.score} since week ${first.week}. That is real change, even if the mirror does not show it yet.`;
-  if (cs.length === 1 && week <= 2) return 'First point on your chart. One week is too early to read anything. Come back next week.';
-  if (missed >= 2) return 'Flat so far, and a couple of weeks were missed. Steady use is the biggest thing in your control right now.';
-  if (week <= 8) return 'Flat for now, and that is normal before week 8. Keep going. The line often moves in month 2 or 3.';
-  return 'Still flat after 2 months of steady use. This is a good moment to ask a Bodywise expert. There may be a better match for you.';
-}
-
-export function sampleState(): State {
-  const t = today();
-  const start = addDays(t, -36);
-  const logs: string[] = [];
-  for (let i = 36; i >= 0; i--) {
-    if (i === 0) continue; // today is for the reviewer to tap
-    if (i % 7 === 2) continue;
-    if (i > 14 && i < 19) continue;
-    logs.push(addDays(t, -i));
+export function sampleState(now = new Date()): State {
+  const t = iso(now);
+  const start = addDays(t, -40);
+  const sessions: Session[] = [];
+  for (let i = 40; i >= 1; i--) {
+    const d = addDays(t, -i);
+    if ([33, 26, 19, 18].includes(i)) continue; // a rough week, like real life
+    sessions.push({ date: d, slot: 'am' });
+    if (i % 4 !== 0) sessions.push({ date: d, slot: 'pm' });
   }
+  sessions.push({ date: t, slot: 'am' });
   return {
-    product: 'serum', start, freq: 7, packDays: 30, packOpened: addDays(t, -19), logs, sample: true,
-    checks: [
-      { week: 1, score: 2, adh: 'yes' }, { week: 2, score: 2, adh: 'yes' }, { week: 3, score: 2, adh: 'mostly' },
-      { week: 4, score: 3, adh: 'no' }, { week: 5, score: 3, adh: 'yes' },
-    ],
+    product: 'serum', start, packDays: 30, packOpened: addDays(t, -23), sessions,
+    checks: { 1: 'same', 2: 'same', 3: 'same', 4: 'less', 5: 'less' },
+    times: { am: '08:00', pm: '21:30' }, voice: 'off', sample: true, installSeen: true,
   };
 }

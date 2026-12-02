@@ -1,19 +1,39 @@
 export type ProductKey = 'serum' | 'gummies' | 'underarm' | 'bodywash';
+export type Slot = 'am' | 'pm' | 'day';
+export type Lang = 'en' | 'hi';
+export type Zone = 'front' | 'top' | 'sides' | 'back';
+
+export interface Stage {
+  title: string;
+  say: string;
+  hiTitle: string;
+  hiSay: string;
+  secs: number; // 0 = tap to continue
+  zone?: Zone;
+}
 
 export interface Product {
   key: ProductKey;
   name: string;
+  short: string;
   size: string;
-  label: string; // concern tag, Bodywise style
-  concern: string; // used in sentences
-  packDays: number; // estimated days of use per pack (editable)
+  forLine: string;
+  concern: string; // used in "This week, ___ felt"
+  feelQ: string;
+  feelHint: string;
+  packDays: number;
   url: string;
-  freqs: number[]; // days per week
-  timeAsk: string;
-  steps: string[];
-  mistake: string;
-  timeline: [number, number, string][];
-  help: [string, string][];
+  slots: Slot[];
+  routineName: string;
+  routineMins: string;
+  stages: Stage[];
+  doneLine: string;
+  hiDone: string;
+  milestones: { week: number; text: string }[];
+  phase: [number, number, string][];
+  doubts: { q: string; a: string; from: number; to: number }[];
+  reminder: Partial<Record<Slot, string>> & { label: string };
+  photoHint: string;
 }
 
 export const IOS_APP = 'https://apps.apple.com/in/app/be-bodywise/id6446192851';
@@ -23,126 +43,155 @@ export const PRODUCTS: Record<ProductKey, Product> = {
   serum: {
     key: 'serum',
     name: 'Hair Growth Roll-On Serum',
+    short: 'Roll-On Serum',
     size: '25 ml',
-    label: 'Hair Thinning',
-    concern: 'hair thinning',
+    forLine: 'Hair thinning',
+    concern: 'hair fall',
+    feelQ: 'This week, hair fall felt',
+    feelHint: 'In the shower, on the comb, on your pillow',
     packDays: 30,
     url: 'https://bebodywise.com/product/hair-growth-serum-roll-on',
-    freqs: [7, 5, 3],
-    timeAsk: 'Twice a day, morning and evening, is the Bodywise routine.',
-    steps: [
-      'Roll the serum onto your scalp, not onto the length of your hair.',
-      'Cover the whole scalp, parting by parting.',
-      'Spend about 2 minutes on it, with light pressure.',
-      'Leave it in. Do not apply before washing your hair. Repeat in the evening.',
+    slots: ['am', 'pm'],
+    routineName: 'Scalp routine',
+    routineMins: '2 min',
+    stages: [
+      { title: 'Front', say: 'Part your hair at the front. Roll along the parting, move a little, and roll again.', hiTitle: 'आगे का हिस्सा', hiSay: 'आगे से मांग निकालें। मांग पर रोल करें, थोड़ा खिसकाएं, और फिर से रोल करें।', secs: 30, zone: 'front' },
+      { title: 'Top', say: 'Work back across the top, parting by parting. On the scalp, not your hair.', hiTitle: 'ऊपर का हिस्सा', hiSay: 'मांग दर मांग पीछे की ओर बढ़ें। स्कैल्प पर लगाएं, बालों पर नहीं।', secs: 30, zone: 'top' },
+      { title: 'Sides', say: 'Now both sides, above your ears. Light pressure is enough.', hiTitle: 'दोनों तरफ़', hiSay: 'अब कानों के ऊपर, दोनों तरफ़। हल्का दबाव काफ़ी है।', secs: 30, zone: 'sides' },
+      { title: 'Back', say: 'Finish at the crown and the back. Massage it in gently with your fingertips.', hiTitle: 'पीछे का हिस्सा', hiSay: 'आख़िर में सिर के पीछे। उंगलियों से हल्के हाथ से मालिश करें।', secs: 30, zone: 'back' },
     ],
-    mistake:
-      'Rolling over hair strands instead of the scalp. The serum is meant for the scalp only, so part your hair and roll along the partings.',
-    timeline: [
-      [1, 4, 'Nothing to see yet, and that is normal. Roots take time. Keep going, twice a day.'],
-      [5, 8, 'Around month 2, Bodywise says baby hair growth can start to show along the parting.'],
-      [9, 13, 'Around month 3, Bodywise says you may see less visible thinning. Take a photo in the same light as day 1.'],
-      [14, 20, 'Month 4 and beyond is when Bodywise says hair volume can increase. Keep the routine going.'],
+    doneLine: 'Leave it in. No need to wash it off.',
+    hiDone: 'इसे लगा रहने दें। धोने की ज़रूरत नहीं।',
+    milestones: [
+      { week: 8, text: 'Baby hair growth' },
+      { week: 12, text: 'Less visible thinning' },
+      { week: 16, text: 'More hair volume' },
     ],
-    help: [
-      ['It has been weeks and I see nothing.', 'That is the most common doubt. The Bodywise page asks for a 3 month routine, and puts baby hair growth around month 2. Stopping now means starting the wait again.'],
-      ['Am I applying it right?', 'Roll it on the scalp only, along your partings, for about 2 minutes. Not on the length of the hair. If you do that twice a day and still doubt it, ask an expert.'],
-      ['Should I apply it before washing my hair?', 'No. Bodywise says it is a leave-in serum, so apply it after your hair is clean and dry or towel-dried.'],
-      ['I forgot a few days.', 'Just carry on today. Do not try to catch up. What matters is the weeks, not one day.'],
-      ['How do I know how much is left?', 'The tube is opaque, so it is hard to tell. The Refill tab estimates it from the days you use it, so you can reorder before it runs out.'],
+    phase: [
+      [1, 2, 'Nothing will show yet. Right now the habit is the whole job.'],
+      [3, 4, "Nothing shows yet, and that's normal. Most people stop right here."],
+      [5, 8, 'Month 2 is when Bodywise expects baby hair. It is tiny. Look along your parting in daylight.'],
+      [9, 12, 'Month 3 is when Bodywise expects less visible thinning. Trust your photos, not the mirror.'],
+      [13, 99, 'Month 4 and on is when Bodywise expects more volume. Keep going.'],
     ],
+    doubts: [
+      { q: 'It has been weeks and I see nothing.', a: 'Expected. Bodywise asks for 3 months and puts baby hair at month 2. Stopping now restarts the wait.', from: 1, to: 12 },
+      { q: 'Am I applying it right?', a: 'On the scalp only, along partings, for about 2 minutes, twice a day. The guided routine walks you through every zone.', from: 1, to: 99 },
+      { q: 'Before or after washing my hair?', a: 'After. It is a leave-in, so apply on clean, dry or towel-dried hair and do not wash it off.', from: 1, to: 99 },
+      { q: 'I missed a few days.', a: 'Carry on today and do not double up. Weeks matter more than any single day.', from: 2, to: 99 },
+      { q: 'How much is left in the tube?', a: 'The tube is opaque, so the app estimates it from when you opened it. Tap the tube tile to adjust it.', from: 2, to: 99 },
+      { q: 'Still no change after 3 months?', a: 'Ask a Bodywise expert. Hair fall has many causes, and they can tell you whether this is the right fit.', from: 12, to: 99 },
+    ],
+    reminder: { am: '08:00', pm: '21:30', label: 'Hair serum, 2 minutes on the scalp' },
+    photoHint: 'Part your hair in the middle. Same spot, same light.',
   },
   gummies: {
     key: 'gummies',
     name: 'Biotin Hair Gummies',
+    short: 'Biotin Gummies',
     size: '30 gummies',
-    label: 'Stage 1 Hair Loss',
+    forLine: 'Stage 1 hair loss',
     concern: 'hair fall',
+    feelQ: 'This week, hair fall felt',
+    feelHint: 'In the shower, on the comb, on your pillow',
     packDays: 30,
     url: 'https://bebodywise.com/product/hair-health-gummies',
-    freqs: [7],
-    timeAsk: 'One gummy a day, after a meal.',
-    steps: [
-      'Eat 1 gummy after a meal.',
-      'Just chew it. No water needed.',
-      'Pick a fixed meal, like lunch, so it becomes automatic.',
+    slots: ['day'],
+    routineName: 'Daily gummy',
+    routineMins: '10 sec',
+    stages: [
+      { title: 'After a meal', say: 'One gummy after a meal. Just chew, no water needed.', hiTitle: 'खाने के बाद', hiSay: 'खाने के बाद एक गमी। बस चबाएं, पानी की ज़रूरत नहीं।', secs: 0 },
     ],
-    mistake: 'Treating it like a quick fix. Bodywise says results come with a 3 month routine, so the daily habit is the whole job.',
-    timeline: [
-      [1, 8, 'Nothing visible yet. These work from the inside, slowly. The job right now is the daily habit.'],
-      [9, 13, 'Around month 3, Bodywise says you may notice a visible gain in hair strength.'],
-      [14, 26, 'Month 4 is when Bodywise says strength and texture improve. Your second jar matters as much as the first.'],
+    doneLine: 'That is it for today. Same meal tomorrow.',
+    hiDone: 'आज के लिए बस इतना। कल इसी समय।',
+    milestones: [
+      { week: 12, text: 'Visible gain in strength' },
+      { week: 16, text: 'Better strength and texture' },
     ],
-    help: [
-      ['I see no difference after 3 weeks.', 'Normal. Bodywise says this is not an immediate solution and results take up to 3 months.'],
-      ['I missed a day.', 'Take your next gummy as usual. No need to double up.'],
-      ['Do I need water?', 'No. Bodywise says to simply chew it, after a meal.'],
-      ['I have a medical condition or take medicines.', 'Ask a Bodywise expert or your doctor before you start. That is better than guessing.'],
-      ['When do I reorder?', 'A jar has 30 gummies, so 30 days. The Refill tab shows the date to order so there is no gap.'],
+    phase: [
+      [1, 8, 'These work from the inside, slowly. Nothing to see yet. Keep the daily habit.'],
+      [9, 12, 'Month 3 is when Bodywise expects a visible gain in strength. Check your photos.'],
+      [13, 99, 'Month 4 and on. Your second jar matters as much as the first.'],
     ],
+    doubts: [
+      { q: 'No difference after a few weeks.', a: 'Normal. Bodywise says these are not a quick fix and results take up to 3 months.', from: 1, to: 12 },
+      { q: 'I missed a day.', a: 'Take your next one as usual. No need to take two.', from: 1, to: 99 },
+      { q: 'Do I need water?', a: 'No. Just chew it after a meal.', from: 1, to: 99 },
+      { q: 'I take other medicines.', a: 'Ask a Bodywise expert or your doctor first. Better than guessing.', from: 1, to: 99 },
+    ],
+    reminder: { day: '13:30', label: 'One biotin gummy, after lunch' },
+    photoHint: 'Part your hair in the middle. Same spot, same light.',
   },
   underarm: {
     key: 'underarm',
     name: '6% AHA BHA Underarm Roll On',
+    short: 'Underarm Roll On',
     size: '75 ml',
-    label: 'Pigmentation and Odour',
-    concern: 'underarm darkness and odour',
+    forLine: 'Pigmentation and odour',
+    concern: 'odour by evening',
+    feelQ: 'This week, odour by evening was',
+    feelHint: 'Compared with your first week',
     packDays: 60,
     url: 'https://bebodywise.com/product/6-aha-bha-underarm-roll-on-flora-75ml',
-    freqs: [7, 5, 3],
-    timeAsk: 'Daily is the Bodywise advice.',
-    steps: [
-      'Start on clean skin. Do a patch test the first time.',
-      'Roll evenly on the underarm.',
-      'Wait until it is completely dry before you dress.',
-      'Skip it on broken or irritated skin.',
+    slots: ['day'],
+    routineName: 'Apply and dry',
+    routineMins: '2 min',
+    stages: [
+      { title: 'Apply', say: 'On clean skin, roll evenly over the underarm. Two or three strokes is plenty.', hiTitle: 'लगाएं', hiSay: 'साफ़ त्वचा पर अंडरआर्म पर बराबर रोल करें। दो-तीन बार काफ़ी है।', secs: 0 },
+      { title: 'Let it dry', say: 'Arms up. Dressing too soon is what leaves marks on clothes.', hiTitle: 'सूखने दें', hiSay: 'हाथ ऊपर रखें। जल्दी कपड़े पहनने से ही दाग लगते हैं।', secs: 120 },
     ],
-    mistake: 'Dressing before it is dry. That is what leaves marks on clothes. Give it a minute or two.',
-    timeline: [
+    doneLine: 'Dry. Safe to get dressed.',
+    hiDone: 'सूख गया। अब कपड़े पहन सकते हैं।',
+    milestones: [{ week: 12, text: 'A change you can notice' }],
+    phase: [
       [1, 2, 'Check freshness first. That is the quickest thing to notice.'],
-      [3, 8, 'Colour changes slowly. Bodywise says you can start noticing a change within 3 months.'],
-      [9, 16, 'Compare with your day 1 photo in the same light. Slow change is easy to miss day to day.'],
+      [3, 8, 'Colour changes slowly and is easy to miss day to day. Your photos will show it.'],
+      [9, 99, 'Bodywise says you can notice a change within 3 months. Compare with week 1.'],
     ],
-    help: [
-      ['It left marks on my clothes.', 'Let it dry completely before dressing, and use a little less. If it keeps happening, ask an expert. It may not suit your routine.'],
-      ['The odour control fades.', 'Make sure the skin is clean and dry when you apply. If it still fades, ask a Bodywise expert before you give up. There may be a better match for you.'],
-      ['I see no change in colour yet.', 'Expected in the first weeks. Bodywise says you may notice a change within 3 months.'],
-      ['Am I applying it wrong?', 'Check the steps on the Today tab. If you follow them and are still unhappy, that is useful to tell an expert.'],
-      ['It stings or feels irritated.', 'Stop and do not apply on irritated skin. Ask an expert before you continue.'],
+    doubts: [
+      { q: 'It left marks on my clothes.', a: 'Use less and let it dry fully before dressing. The 2 minute dry timer is there for exactly this.', from: 1, to: 99 },
+      { q: 'Odour control fades by evening.', a: 'Apply on clean, completely dry skin. If it still fades, ask a Bodywise expert before you give up.', from: 1, to: 99 },
+      { q: 'No change in colour yet.', a: 'Expected early on. Bodywise says a change can show within 3 months.', from: 1, to: 12 },
+      { q: 'It stings.', a: 'Stop, and do not apply on broken or irritated skin. Ask an expert before you continue.', from: 1, to: 99 },
     ],
+    reminder: { day: '08:00', label: 'Underarm roll on, then 2 minutes to dry' },
+    photoHint: 'Arm raised, same light, same distance.',
   },
   bodywash: {
     key: 'bodywash',
     name: '1% Salicylic Acid Body Wash',
+    short: 'Salicylic Body Wash',
     size: '375 ml',
-    label: 'Body Acne and Bumps',
-    concern: 'body acne and bumps',
+    forLine: 'Body acne and bumps',
+    concern: 'breakouts',
+    feelQ: 'This week, breakouts were',
+    feelHint: 'Back, chest and arms, compared with week 1',
     packDays: 45,
     url: 'https://bebodywise.com/product/1-salicylic-acid-body-wash-350ml',
-    freqs: [7, 5, 3],
-    timeAsk: 'Daily for 3 months is the Bodywise advice.',
-    steps: [
-      'Take some in your palm or on a loofah. Do a patch test the first time.',
-      'Apply on wet skin in a gentle circular motion.',
-      'Rinse thoroughly.',
+    slots: ['day'],
+    routineName: 'Shower routine',
+    routineMins: '1 min',
+    stages: [
+      { title: 'Lather', say: 'On wet skin, palm or loofah. Gentle circles on your back, chest and arms.', hiTitle: 'झाग बनाएं', hiSay: 'गीली त्वचा पर, हथेली या लूफ़ा से। पीठ, छाती और बाहों पर हल्के गोल घुमाव में।', secs: 45 },
+      { title: 'Rinse', say: 'Rinse it off thoroughly. Moisturise after if your skin feels tight.', hiTitle: 'धो लें', hiSay: 'अच्छी तरह धो लें। त्वचा खिंची लगे तो बाद में मॉइस्चराइज़र लगाएं।', secs: 0 },
     ],
-    mistake: 'Stopping early. Bodywise asks for daily use for 3 months. Switching products at week 3 restarts the wait.',
-    timeline: [
-      [1, 4, 'Skin may feel smoother first. Bumps take longer. Keep going.'],
-      [5, 8, 'Keep a steady routine. Compare with your day 1 photo.'],
-      [9, 16, 'Around month 3 is the Bodywise mark for best results. Compare with your photo from day 1.'],
+    doneLine: 'Done. Same time tomorrow.',
+    hiDone: 'हो गया। कल इसी समय।',
+    milestones: [{ week: 12, text: 'Best results, daily use' }],
+    phase: [
+      [1, 4, 'Skin can feel smoother before bumps change. Keep going.'],
+      [5, 8, 'Steady is what counts. Your week 1 photo is your reference.'],
+      [9, 99, 'Month 3 is the Bodywise mark for best results. Compare your photos.'],
     ],
-    help: [
-      ['I do not see results yet.', 'Normal early on. Bodywise says to use it daily for 3 months for best results.'],
-      ['My skin feels dry.', 'Bodywise does not recommend it for very dry skin. Use it fewer days a week and ask an expert if the dryness stays.'],
-      ['Will it lighten my skin?', 'No. The Bodywise page says it will not lighten the skin. It is for body acne and bumps.'],
-      ['I skip it sometimes.', 'It happens. Aim for most days. The weekly check-in shows whether it is still working for you.'],
+    doubts: [
+      { q: 'No results yet.', a: 'Normal early on. Bodywise says daily for 3 months for best results.', from: 1, to: 12 },
+      { q: 'My skin feels dry.', a: 'Bodywise does not recommend it for very dry skin. Use it fewer days and ask an expert if it stays.', from: 1, to: 99 },
+      { q: 'Will it lighten my skin?', a: 'No. The Bodywise page says it will not lighten skin. It is for acne and bumps.', from: 1, to: 99 },
+      { q: 'I skip some days.', a: 'It happens. Aim for most days and let your photos tell you if it is working.', from: 1, to: 99 },
     ],
+    reminder: { day: '08:00', label: 'Salicylic body wash in the shower' },
+    photoHint: 'Same area, same light, same distance.',
   },
 };
 
 export const PRODUCT_ORDER: ProductKey[] = ['serum', 'gummies', 'underarm', 'bodywash'];
-
-export const RATING_LABELS = ['Worse', 'Same', 'Bit better', 'Better', 'Much better'];
-
-export const FREQ_LABEL = (f: number) => (f === 7 ? 'Every day' : f === 5 ? '5 days a week' : '3 days a week');

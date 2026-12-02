@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodywise Companion v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#005995;--ink:#0a0a0a;--ink2:#3f3f46;--mute:#8a8a93;--line:#ececec;--paper:#fafaf9;--hi:#fddc69;--green:#16825d;--red:#c2410c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:#f1f1ef;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.wrap{max-width:1260px;margin:0 auto;padding:56px 28px 96px}
+.k{font-size:13px;color:var(--mute);font-family:'Geist Mono',monospace}
+h1{font-size:48px;font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:14px 0 16px;max-width:820px}
+.sub{font-size:19px;color:var(--ink2);max-width:700px;line-height:1.45;font-weight:400}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px 0 64px;padding-top:28px;border-top:1px solid #dcdcd8}
+.rules b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.rules p{font-size:14px;color:var(--ink2);line-height:1.5}
+.rules span{display:block;font-family:'Geist Mono',monospace;font-size:12px;color:var(--mute);margin-top:8px}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 32px}
+.frame{display:flex;flex-direction:column;align-items:center;gap:18px}
+.cap{width:340px}
+.cap .t{font-family:'Geist Mono',monospace;font-size:12px;color:var(--mute)}
+.cap h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:6px 0 6px}
+.cap p{font-size:14px;color:var(--ink2);line-height:1.5}
+.cap q{display:block;font-size:14px;color:var(--ink);margin-top:10px;padding-left:12px;border-left:2px solid var(--hi);quotes:none}
+
+.phone{width:340px;height:712px;border-radius:52px;background:#111;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.4),inset 0 0 0 1px #2a2a2a}
+.scr{width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--paper);position:relative;display:flex;flex-direction:column}
+.sb{height:46px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:14px;font-weight:600}
+.sb i{width:96px;height:28px;background:#000;border-radius:16px}
+.dark{background:#0a0a0a;color:#fff}
+.home{width:120px;height:4px;border-radius:4px;background:#0a0a0a;position:absolute;bottom:8px;left:50%;margin-left:-60px}
+.dark .home{background:#fff}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600}
+.bb{background:var(--blue);color:#fff}
+.bk{background:var(--ink);color:#fff}
+.bw{background:#fff;color:#0a0a0a}
+.mono{font-family:'Geist Mono',monospace}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="k">Bodywise Companion · v4 · concept by Aryan Duggal for the Mosaic Fellowship</div>
+  <h1>One screen. One thing to do. The rest gets out of the way.</h1>
+  <p class="sub">Scan the pack, answer one question, and the app becomes a single quiet screen. It changes with the moment: the evening routine, the Sunday count, the day to reorder.</p>
+
+  <div class="rules">
+    <div><b>One ring, one number</b><p>Day 23 of 90 is the whole dashboard. Everything else is one tap away, in a sheet.</p><span>from Apple Fitness</span></div>
+    <div><b>One honest sentence</b><p>No charts on the home screen. A single line tells her what this week means.</p><span>from Oura</span></div>
+    <div><b>Guided, full screen</b><p>The routine takes over the phone, dark and calm, with haptics, so she can use it with her hands busy.</p><span>from Headspace and Calm</span></div>
+    <div><b>Quiet until needed</b><p>White space, one accent colour, no badges. Bodywise blue only on the thing to tap.</p><span>from Things and Linear</span></div>
+  </div>
+
+  <div class="frames">
+
+  <!-- 1 -->
+  <div class="frame">
+    <div class="phone"><div class="scr" style="background:#fff">
+      <div class="sb"><span>9:41</span><i></i><span>●●●</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;padding:0 26px 34px">
+        <div style="flex:1;display:grid;place-items:center">
+          <div style="position:relative;width:200px;height:250px;display:grid;place-items:center">
+            <div style="position:absolute;inset:20px 10px;border-radius:50%;background:#eef5fa"></div>
+            <svg width="92" height="210" viewBox="0 0 92 210" style="position:relative">
+              <rect x="22" y="2" width="48" height="52" rx="14" fill="#0a0a0a"/>
+              <path d="M14 58h64v130a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/>
+              <circle cx="46" cy="58" r="13" fill="#e4e4e7" stroke="#0a0a0a" stroke-width="2.5"/>
+              <rect x="26" y="104" width="40" height="3" rx="1.5" fill="#005995"/>
+              <rect x="26" y="114" width="28" height="3" rx="1.5" fill="#d4d4d8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--mute)">Scanned from your pack</div>
+        <div style="font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:6px">Hair Growth<br>Roll-On Serum</div>
+        <div style="font-size:15px;color:var(--ink2);margin-top:22px">When did you start?</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);background:#f4f4f5;border-radius:14px;padding:4px;margin-top:10px;font-size:14px;font-weight:500;text-align:center">
+          <span style="background:#fff;border-radius:10px;padding:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.08)">Today</span><span style="padding:10px 0;color:var(--ink2)">1 wk</span><span style="padding:10px 0;color:var(--ink2)">2 to 4</span><span style="padding:10px 0;color:var(--ink2)">Earlier</span>
+        </div>
+        <div class="btn bk" style="margin-top:18px">Begin</div>
+        <div style="text-align:center;font-size:12px;color:var(--mute);margin-top:12px">No login. Nothing leaves this phone.</div>
+      </div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">01 · day 1 · scans the QR</div><h3>One question, then you're in</h3><p>The QR on each pack already knows the product. She picks when she started and taps Begin. The next screen offers Add to Home Screen.</p><q>4 of 5 interviewees bought on Instagram, Nykaa or quick commerce. The pack is the only thing they all hold.</q></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="frame">
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>9:30</span><i></i><span>●●●</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0">
+        <span style="font-size:14px;font-weight:500;color:var(--ink2)">Roll-On Serum</span>
+        <span style="width:34px;height:34px;border-radius:50%;background:#f0f0ee;display:grid;place-items:center;font-size:16px;color:var(--ink2)">⋯</span>
+      </div>
+      <div style="display:grid;place-items:center;margin-top:26px">
+        <div style="position:relative;width:236px;height:236px">
+          <svg width="236" height="236" viewBox="0 0 236 236"><circle cx="118" cy="118" r="108" fill="none" stroke="#ececea" stroke-width="10"/><circle cx="118" cy="118" r="108" fill="none" stroke="#005995" stroke-width="10" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="505.2" transform="rotate(-90 118 118)"/>
+          <circle cx="118" cy="118" r="88" fill="none" stroke="#ececea" stroke-width="1" stroke-dasharray="1 7"/></svg>
+          <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">
+            <div class="num" style="font-size:84px;font-weight:600;letter-spacing:-.06em;line-height:.9">23</div>
+            <div style="font-size:14px;color:var(--mute);margin-top:6px">of 90 days</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:18px;line-height:1.4;text-align:center;letter-spacing:-.02em;padding:0 34px;margin-top:22px;color:var(--ink)">Nothing shows yet, and that's normal. Most people stop right here. <span style="color:var(--mute)">Don't.</span></p>
+      <div style="margin-top:auto;padding:0 22px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:12px"><span style="width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;display:grid;place-items:center">✓</span>Morning done at 8:04</div>
+        <div class="btn bb">Start evening routine<span style="opacity:.7;font-weight:500">2 min</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 30px;text-align:center">
+          <div><div class="num" style="font-size:17px;font-weight:600">11<span style="color:var(--mute);font-weight:400">/14</span></div><div style="font-size:12px;color:var(--mute);margin-top:2px">this week</div></div>
+          <div style="border-left:1px solid var(--line);border-right:1px solid var(--line)"><div class="num" style="font-size:17px;font-weight:600">7 days</div><div style="font-size:12px;color:var(--mute);margin-top:2px">left in tube</div></div>
+          <div><div class="num" style="font-size:17px;font-weight:600;color:var(--green)">−39%</div><div style="font-size:12px;color:var(--mute);margin-top:2px">hair fall</div></div>
+        </div>
+      </div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">02 · every evening · at the mirror</div><h3>Home is the ring, one sentence and one button</h3><p>The button changes with the moment: morning, evening, Sunday count, reorder day. The three numbers at the bottom each open a sheet. There is no tab bar and no menu to learn.</p><q>"Sometimes I forget or skip it because of my busy schedule."</q></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="frame">
+    <div class="phone"><div class="scr dark">
+      <div class="sb"><span>9:31</span><i style="background:#1c1c1c"></i><span>●●●</span></div>
+      <div style="display:flex;gap:5px;padding:8px 26px 0"><i style="flex:1;height:3px;border-radius:3px;background:#fff"></i><i style="flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff 40%,#333 40%)"></i><i style="flex:1;height:3px;border-radius:3px;background:#333"></i><i style="flex:1;height:3px;border-radius:3px;background:#333"></i></div>
+      <div style="display:grid;place-items:center;margin-top:44px">
+        <svg width="230" height="230" viewBox="0 0 230 230">
+          <circle cx="115" cy="115" r="108" fill="none" stroke="#1f1f1f" stroke-width="3"/>
+          <circle cx="115" cy="115" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="407" transform="rotate(-90 115 115)"/>
+          <circle cx="115" cy="7" r="0" />
+          <clipPath id="hc"><ellipse cx="115" cy="120" rx="58" ry="74"/></clipPath>
+          <path d="M107 42 L115 33 L123 42" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="115" cy="120" rx="58" ry="74" fill="#141414"/>
+          <g clip-path="url(#hc)"><rect x="57" y="86" width="116" height="64" fill="#fddc69"/>
+          <g stroke="#0a0a0a" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 5"><line x1="115" y1="46" x2="115" y2="194"/><line x1="97" y1="46" x2="93" y2="194"/><line x1="133" y1="46" x2="137" y2="194"/></g></g>
+          <ellipse cx="115" cy="120" rx="58" ry="74" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="num" style="text-align:center;font-size:15px;color:#8a8a93;margin-top:22px" >0:18</div>
+      <div style="text-align:center;font-size:34px;font-weight:600;letter-spacing:-.04em;margin-top:6px">Top</div>
+      <p style="text-align:center;font-size:16px;line-height:1.45;color:#a1a1aa;padding:0 40px;margin-top:10px">Parting by parting, front to back. Roll on the scalp, not the strands.</p>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 30px 40px">
+        <span style="font-size:15px;color:#8a8a93">Pause</span>
+        <span style="width:64px;height:64px;border-radius:50%;background:#fff;color:#0a0a0a;display:grid;place-items:center;font-size:22px">→</span>
+        <span style="font-size:15px;color:#8a8a93">Skip</span>
+      </div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">03 · 2 minutes · hands busy</div><h3>The routine takes over the screen</h3><p>Four zones, 30 seconds each, matching the Bodywise instruction to cover the whole scalp for 2 minutes. A buzz marks each zone, the screen stays awake, and finishing it logs the day.</p><q>"I thought maybe my application technique was wrong."</q></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="frame">
+    <div class="phone"><div class="scr" style="background:#fff">
+      <div class="sb"><span>11:02</span><i></i><span>●●●</span></div>
+      <div style="padding:8px 26px 0">
+        <div class="mono" style="font-size:12px;color:var(--mute)">Sunday · week 6</div>
+        <div style="font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.12;margin-top:8px">How many strands came out after your wash?</div>
+        <div style="font-size:14px;color:var(--mute);margin-top:8px">Comb plus drain. A rough count is fine.</div>
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        <div class="num" style="font-size:104px;font-weight:600;letter-spacing:-.06em;line-height:.9">85</div>
+        <div style="font-size:14px;color:var(--mute);margin-top:6px">strands</div>
+      </div>
+      <div style="position:relative;margin:26px 0 0;height:56px;overflow:hidden">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#d4d4d8 0 1.5px,transparent 1.5px 12px);-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);top:14px;bottom:14px"></div>
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#a1a1aa 0 2px,transparent 2px 60px);background-position:6px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);top:6px;bottom:6px"></div>
+        <div style="position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--blue);border-radius:2px"></div>
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--mute);margin-top:8px">Drag to count</div>
+      <div style="margin:34px 26px 0;display:flex;align-items:flex-end;gap:10px;height:54px">
+        <div style="flex:1;display:flex;align-items:flex-end;gap:8px;height:100%">
+          <i style="flex:1;height:100%;background:#ececea;border-radius:5px"></i><i style="flex:1;height:86%;background:#ececea;border-radius:5px"></i><i style="flex:1;height:80%;background:#ececea;border-radius:5px"></i><i style="flex:1;height:70%;background:#ececea;border-radius:5px"></i><i style="flex:1;height:66%;background:#ececea;border-radius:5px"></i><i style="flex:1;height:61%;background:var(--blue);border-radius:5px"></i>
+        </div>
+        <div style="text-align:right"><div class="num" style="font-size:17px;font-weight:600;color:var(--green)">−39%</div><div style="font-size:11px;color:var(--mute)">since week 1</div></div>
+      </div>
+      <div style="margin-top:auto;padding:0 22px 36px"><div class="btn bk">Save</div></div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">04 · sundays · after the hair wash</div><h3>A number she can trust more than the mirror</h3><p>Drag a ruler instead of typing, so it takes 10 seconds. Bodywise describes hair-loss stages by daily strand count, so the number means something. The bars show the trend at a glance.</p><q>"Not seeing results made me wonder whether the product was actually working."</q></div>
+  </div>
+
+  <!-- 5 -->
+  <div class="frame">
+    <div class="phone"><div class="scr" style="background:#d9d9d6">
+      <div class="sb" style="opacity:.5"><span>8:15</span><i></i><span>●●●</span></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;top:58px;background:#fff;border-radius:28px 28px 0 0;padding:10px 24px 0;display:flex;flex-direction:column">
+        <i style="width:38px;height:5px;border-radius:5px;background:#e4e4e7;align-self:center"></i>
+        <div style="font-size:13px;color:var(--green);font-weight:500;margin-top:22px">Week 6</div>
+        <div style="font-size:34px;font-weight:600;letter-spacing:-.045em;line-height:1.02;margin-top:4px">It's working.</div>
+        <div style="font-size:16px;color:var(--ink2);line-height:1.45;margin-top:10px">Hair fall is down from 140 to 85 strands. Keep the routine exactly as it is.</div>
+        <div style="position:relative;height:300px;border-radius:22px;overflow:hidden;margin-top:22px;background:#2a2320">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 52%,#4b3c32,#221c19 75%)"></div>
+          <div style="position:absolute;left:50%;top:16%;bottom:18%;width:8px;margin-left:-4px;background:linear-gradient(#e9d4c2,#c7a68b);border-radius:4px;filter:blur(.3px)"></div>
+          <div style="position:absolute;inset:0 50% 0 0;backdrop-filter:saturate(.6) brightness(.85)"></div>
+          <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff"></div>
+          <div style="position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;color:#0a0a0a">↔</div>
+          <span style="position:absolute;left:14px;top:14px;font-size:12px;font-weight:500;color:#fff;opacity:.85">Week 1</span>
+          <span style="position:absolute;right:14px;top:14px;font-size:12px;font-weight:500;color:#fff;opacity:.85">Week 6</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15px"><span style="color:var(--ink2)">Parting photo</span><span style="font-weight:600;color:var(--blue)">Take this week's</span></div>
+      </div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">05 · week 6 · doubt sets in</div><h3>Proof, in one sentence and one photo</h3><p>Tapping "hair fall" opens this sheet. Photos are taken with week 1 shown faintly on the camera, so every week lines up. Drag to compare. Photos never leave the phone.</p><q>"I saw no results, then realised it would take some months, and kept using it."</q></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="frame">
+    <div class="phone"><div class="scr" style="background:#d9d9d6">
+      <div class="sb" style="opacity:.5"><span>7:50</span><i></i><span>●●●</span></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;top:58px;background:#fff;border-radius:28px 28px 0 0;padding:10px 24px 0;display:flex;flex-direction:column">
+        <i style="width:38px;height:5px;border-radius:5px;background:#e4e4e7;align-self:center"></i>
+        <div style="display:flex;gap:20px;align-items:center;margin-top:22px">
+          <svg width="58" height="132" viewBox="0 0 92 210"><rect x="22" y="2" width="48" height="52" rx="14" fill="#0a0a0a"/><clipPath id="tb"><path d="M14 58h64v130a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z"/></clipPath><path d="M14 58h64v130a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z" fill="#f4f4f5"/><rect x="0" y="176" width="92" height="40" fill="#005995" clip-path="url(#tb)"/><path d="M14 58h64v130a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18z" fill="none" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="46" cy="58" r="13" fill="#e4e4e7" stroke="#0a0a0a" stroke-width="2.5"/></svg>
+          <div><div class="num" style="font-size:48px;font-weight:600;letter-spacing:-.05em;line-height:.95">7 days</div><div style="font-size:15px;color:var(--ink2);margin-top:6px">left. Order by <b style="font-weight:600;color:var(--ink)">Thu 4 Dec</b></div><div style="font-size:12px;color:var(--mute);margin-top:2px">allows 4 days for delivery</div></div>
+        </div>
+        <div class="btn bb" style="margin-top:20px">Reorder on bebodywise.com</div>
+        <div style="height:1px;background:var(--line);margin:24px 0 20px"></div>
+        <div style="font-size:15px;font-weight:600">Still unsure? Ask an expert.</div>
+        <div style="font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4">Your weeks, ready to paste into the Bodywise app.</div>
+        <div class="mono" style="margin-top:14px;background:#fafaf9;border:1px dashed #d4d4d8;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:var(--ink2)">Roll-On Serum · week 10<br>Routine: 86% of days<br>Hair fall: 140 → 85 strands<br>Missed: mostly weekends</div>
+        <div class="btn" style="margin-top:12px;border:1.5px solid #e4e4e7;height:52px">Copy and open Bodywise</div>
+      </div>
+      <div class="home"></div>
+    </div></div>
+    <div class="cap"><div class="t">06 · week 10 · tube feels light</div><h3>Reorder before it runs dry, ask with context</h3><p>A see-through drawing of her own tube. When she's unsure, her own numbers go with her to an expert in the Bodywise app. Mosaic gets the repeat order and the app install that Nykaa and Instagram buyers never gave it.</p><q>"With the opaque roll-on tube, it's hard to tell how much serum is left until it runs out mid-application."</q></div>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

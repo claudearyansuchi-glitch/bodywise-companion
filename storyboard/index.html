@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodywise Companion storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#005995;--blue-2:#0a6aa8;--navy:#0b2440;--sky:#e8f3fb;--ink:#101828;--muted:#667085;--line:#eaecf0;--bg:#f5f5f5;--yellow:#fddc69;--green:#198775;--red:#b23939}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#eef0f2;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:48px 24px 80px}
+.kicker{font-size:13px;font-weight:600;color:var(--blue)}
+h1{font-size:40px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 12px;max-width:760px}
+.sub{font-size:18px;color:var(--muted);max-width:720px;line-height:1.5}
+
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d9dde2;border:1px solid #d9dde2;border-radius:14px;overflow:hidden;margin:32px 0 56px}
+.loop div{background:#fff;padding:18px 18px 20px}
+.loop b{display:block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+.loop h3{font-size:17px;margin:6px 0 4px;letter-spacing:-.01em}
+.loop p{font-size:14px;color:var(--muted);line-height:1.45}
+
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:40px 28px}
+.frame{display:flex;flex-direction:column;gap:14px}
+.moment{display:flex;gap:10px;align-items:baseline}
+.moment .n{font-size:13px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px}
+.moment span{font-size:15px;font-weight:600}
+.quote{font-size:15px;line-height:1.45;color:var(--ink);border-left:3px solid var(--yellow);padding-left:12px}
+.why{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* phone */
+.phone{width:340px;height:700px;border-radius:44px;background:#0b0b0b;padding:10px;box-shadow:0 30px 60px -30px rgba(16,24,40,.45);align-self:center}
+.screen{width:100%;height:100%;border-radius:35px;overflow:hidden;background:#fff;position:relative;display:flex;flex-direction:column}
+.status{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;flex:none}
+.status i{width:70px;height:22px;background:#0b0b0b;border-radius:12px}
+.s-light{color:#fff}
+
+/* app chrome */
+.tabbar{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:8px 0 18px;background:#fff;flex:none}
+.tab{display:grid;justify-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#98a2b3}
+.tab.on{color:var(--blue)}
+.tab svg{width:22px;height:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;font-weight:700;font-size:15px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.outline{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.sec{padding:0 20px}
+.label{font-size:12px;font-weight:600;color:var(--muted)}
+.h{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.row{display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--muted)}
+.chev{color:#98a2b3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Bodywise Companion · storyboard v3 · concept by Aryan Duggal for the Mosaic Fellowship</div>
+  <h1>It shows up at the four moments she already has with the product</h1>
+  <p class="sub">Nobody opens a tracker to log things. People do open something that helps right then: at the mirror, after a hair wash, when the tube feels light, when doubt hits. The QR on the pack adds it to her home screen. No login, no download.</p>
+
+  <div class="loop">
+    <div><b>Every day · at the mirror</b><h3>The 2 minute routine</h3><p>Guided zone by zone. Finishing it is the log. Reminders sit in her own calendar.</p></div>
+    <div><b>Every week · after a hair wash</b><h3>Hair fall count</h3><p>Count the strands in the comb and drain. A number she trusts more than the mirror.</p></div>
+    <div><b>Every month · tube feels light</b><h3>See-through pack</h3><p>Days left, reorder-by date with delivery time, and the real product page.</p></div>
+    <div><b>When stuck · weeks 3 to 10</b><h3>Expert, with context</h3><p>Her own numbers go with her into the Bodywise app, so the expert can actually help.</p></div>
+  </div>
+
+  <div class="frames">
+
+  <!-- 1 Welcome -->
+  <div class="frame">
+    <div class="moment"><span class="n">1</span><span>Day 1 · scans the QR on the box</span></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><i></i><span>5G</span></div>
+      <div style="padding:14px 24px 0;flex:1;display:flex;flex-direction:column">
+        <div style="display:flex;gap:14px;align-items:center;background:var(--sky);border-radius:16px;padding:14px">
+          <svg width="40" height="64" viewBox="0 0 100 150"><rect x="34" y="6" width="32" height="32" rx="8" fill="#101828"/><path d="M28 40h44v96a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="#fff" stroke="#101828" stroke-width="3"/><rect x="28" y="70" width="44" height="76" rx="0" fill="#005995" opacity=".9" clip-path="inset(0 0 0 0 round 0 0 10px 10px)"/><circle cx="50" cy="40" r="9" fill="#d0d5dd" stroke="#101828" stroke-width="3"/></svg>
+          <div><div style="font-size:12px;font-weight:600;color:var(--blue)">Scanned from your pack</div><div style="font-size:16px;font-weight:700;line-height:1.25;margin-top:2px">Hair Growth Roll-On Serum</div><div style="font-size:13px;color:var(--muted)">25 ml · twice a day</div></div>
+        </div>
+        <div style="font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-top:26px">Results take about 3 months.<br><span style="color:var(--blue)">We will get you there.</span></div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.5;margin-top:12px">When did you start using it?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <span style="padding:10px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600">Today</span>
+          <span style="padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600">Last week</span>
+          <span style="padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600">2 to 4 weeks ago</span>
+          <span style="padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600">Pick a date</span>
+        </div>
+        <div style="margin-top:auto;padding-bottom:22px">
+          <div class="btn primary">Start</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted);justify-content:center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            No login. Everything stays on this phone.
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <p class="quote">4 of the 5 people I interviewed bought through Instagram ads, Nykaa or quick commerce, so they never reached the Be Bodywise app. The pack is the one thing every buyer holds.</p>
+    <p class="why">The QR on each pack carries the product, so setup is one question. Next screen offers "Add to Home Screen" so it sits next to her other apps.</p>
+  </div>
+
+  <!-- 2 Today -->
+  <div class="frame">
+    <div class="moment"><span class="n">2</span><span>Every evening · at the mirror</span></div>
+    <div class="phone"><div class="screen" style="background:var(--bg)">
+      <div style="background:var(--blue);color:#fff;border-radius:0 0 28px 28px;padding-bottom:22px">
+        <div class="status s-light"><span>9:30</span><i></i><span>5G</span></div>
+        <div style="padding:8px 22px 0">
+          <div class="row"><span style="font-size:13px;font-weight:600;opacity:.85">Roll-On Serum</span><span style="font-size:13px;font-weight:600;opacity:.85">Week 4</span></div>
+          <div style="display:flex;align-items:flex-end;gap:10px;margin-top:10px"><span style="font-size:76px;font-weight:800;letter-spacing:-.06em;line-height:.85">23</span><span style="font-size:15px;font-weight:600;padding-bottom:6px;opacity:.9">days in</span></div>
+          <div style="font-size:15px;line-height:1.45;margin-top:12px;opacity:.95">The quiet stretch. Roots are working and nothing shows yet. This is when most people stop.</div>
+          <div style="display:flex;gap:6px;margin-top:16px">
+            <i style="flex:1;height:5px;border-radius:5px;background:#fff"></i><i style="flex:1;height:5px;border-radius:5px;background:#ffffff40"></i><i style="flex:1;height:5px;border-radius:5px;background:#ffffff40"></i>
+          </div>
+          <div class="row" style="font-size:11px;font-weight:600;opacity:.75;margin-top:6px"><span>Month 1</span><span>Month 2: baby hair</span><span>Month 3</span></div>
+        </div>
+      </div>
+      <div class="sec" style="margin-top:16px">
+        <div style="background:#fff;border-radius:18px;padding:16px">
+          <div class="row"><div><div class="label">Tonight</div><div class="h" style="margin-top:2px">Evening routine · 2 min</div></div>
+            <div style="display:flex;gap:6px"><span style="width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">AM</span><span style="width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);font-size:10px;font-weight:700;display:grid;place-items:center">PM</span></div></div>
+          <div class="btn primary" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>Start</div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:14px 16px;margin-top:10px">
+          <div class="row"><span class="label">This week</span><span style="font-size:13px;font-weight:700;color:var(--blue)">11 of 14</span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center;font-size:11px;font-weight:600;color:var(--muted)">
+            <div>M<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i></div></div>
+            <div>T<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i></div></div>
+            <div>W<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)"></i></div></div>
+            <div>T<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i></div></div>
+            <div>F<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)"></i><i style="width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)"></i></div></div>
+            <div>S<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i></div></div>
+            <div style="color:var(--ink)">S<div style="display:grid;gap:3px;justify-items:center;margin-top:6px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i><i style="width:12px;height:12px;border-radius:50%;border:1.5px dashed var(--blue)"></i></div></div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:14px 16px;margin-top:10px" class="row">
+          <div style="display:flex;gap:12px;align-items:center"><span style="font-size:22px;font-weight:800;letter-spacing:-.03em">7</span><div><div style="font-size:14px;font-weight:600">days left in the tube</div><div style="font-size:12px;color:var(--muted)">Order by Thursday</div></div></div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progress</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M7 12h10"/></svg>Pack</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Help</div>
+      </div>
+    </div></div>
+    <p class="quote">"Sometimes I forget or skip it because of my busy schedule."</p>
+    <p class="why">One screen, one button. Week 4 gets an honest line about why nothing shows yet. Reminders go into Google or Apple Calendar, so her phone nudges her without another app.</p>
+  </div>
+
+  <!-- 3 Routine -->
+  <div class="frame">
+    <div class="moment"><span class="n">3</span><span>2 minutes · hands busy, phone propped up</span></div>
+    <div class="phone"><div class="screen" style="background:var(--navy);color:#fff">
+      <div class="status s-light"><span>9:31</span><i></i><span>5G</span></div>
+      <div style="padding:6px 22px 0;display:flex;flex-direction:column;flex:1">
+        <div class="row"><span style="font-size:13px;font-weight:600;opacity:.7">Step 2 of 4</span><span style="width:36px;height:36px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font-size:16px">✕</span></div>
+        <div style="display:flex;gap:5px;margin-top:10px"><i style="flex:1;height:4px;border-radius:4px;background:#fff"></i><i style="flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#fff 40%,#ffffff33 40%)"></i><i style="flex:1;height:4px;border-radius:4px;background:#ffffff33"></i><i style="flex:1;height:4px;border-radius:4px;background:#ffffff33"></i></div>
+        <div style="display:grid;place-items:center;margin-top:26px;position:relative">
+          <svg width="200" height="220" viewBox="0 0 200 220">
+            <circle cx="100" cy="110" r="96" fill="none" stroke="#ffffff1f" stroke-width="6"/>
+            <circle cx="100" cy="110" r="96" fill="none" stroke="#fddc69" stroke-width="6" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="362" transform="rotate(-90 100 110)"/>
+            <ellipse cx="100" cy="112" rx="56" ry="72" fill="#13355a" stroke="#ffffffcc" stroke-width="2"/>
+            <path d="M92 38 L100 28 L108 38" fill="none" stroke="#ffffff99" stroke-width="2"/>
+            <clipPath id="hd"><ellipse cx="100" cy="112" rx="56" ry="72"/></clipPath>
+            <g clip-path="url(#hd)"><rect x="60" y="78" width="80" height="62" fill="#fddc69" opacity=".92"/>
+            <line x1="100" y1="40" x2="100" y2="184" stroke="#0b2440" stroke-opacity=".35" stroke-dasharray="4 5" stroke-width="2"/>
+            <line x1="82" y1="40" x2="78" y2="184" stroke="#ffffff55" stroke-dasharray="4 5" stroke-width="1.5"/>
+            <line x1="118" y1="40" x2="122" y2="184" stroke="#ffffff55" stroke-dasharray="4 5" stroke-width="1.5"/></g>
+          </svg>
+          <div style="position:absolute;bottom:-6px;background:#ffffff14;border-radius:999px;padding:6px 14px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">0:18</div>
+        </div>
+        <div style="font-size:28px;font-weight:800;letter-spacing:-.03em;text-align:center;margin-top:28px">Top of your head</div>
+        <div style="font-size:16px;line-height:1.5;text-align:center;opacity:.85;margin-top:8px">Work back parting by parting. Roll on the scalp, not the strands.</div>
+        <div style="display:flex;gap:12px;margin-top:auto;padding-bottom:26px">
+          <span style="width:52px;height:52px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+          <div class="btn white" style="flex:1">Next zone</div>
+        </div>
+      </div>
+    </div></div>
+    <p class="quote">"I thought maybe my application technique was wrong."</p>
+    <p class="why">The Bodywise steps (whole scalp, 2 minutes, scalp not strands) turned into a timer she follows with her hands. The phone buzzes at each zone and the screen stays on. Finishing logs the day.</p>
+  </div>
+
+  <!-- 4 Hair fall count -->
+  <div class="frame">
+    <div class="moment"><span class="n">4</span><span>Every Sunday · after the hair wash</span></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>11:02</span><i></i><span>5G</span></div>
+      <div style="padding:8px 22px 0;display:flex;flex-direction:column;flex:1">
+        <div class="label">Week 6 check</div>
+        <div style="font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:4px">How many strands came out today?</div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.5;margin-top:8px">Count the hair in your comb and the drain after washing. Same routine every Sunday.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:22px;border:1.5px solid var(--line);border-radius:18px;padding:10px">
+          <span style="width:52px;height:52px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:26px;font-weight:500">−</span>
+          <div style="text-align:center"><div style="font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums">85</div><div style="font-size:12px;color:var(--muted);margin-top:2px">strands</div></div>
+          <span style="width:52px;height:52px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:26px;font-weight:500">+</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:center">
+          <span style="font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg)">About 50</span><span style="font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg)">About 100</span><span style="font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg)">150+</span>
+        </div>
+        <div style="margin-top:22px">
+          <div class="row"><span class="label">Your Sundays</span><span style="font-size:13px;font-weight:700;color:var(--green)">↓ 39% since week 1</span></div>
+          <svg width="100%" height="120" viewBox="0 0 296 120" style="margin-top:8px">
+            <line x1="0" y1="38" x2="296" y2="38" stroke="#b23939" stroke-dasharray="4 4" stroke-width="1"/>
+            <text x="296" y="32" text-anchor="end" font-size="10" fill="#b23939" font-weight="600">100 a day: Stage 2 on Bodywise</text>
+            <line x1="0" y1="110" x2="296" y2="110" stroke="#eaecf0"/>
+            <polyline points="14,14 62,22 110,30 158,46 206,52 254,64" fill="none" stroke="#005995" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#005995"><circle cx="14" cy="14" r="4.5"/><circle cx="62" cy="22" r="4.5"/><circle cx="110" cy="30" r="4.5"/><circle cx="158" cy="46" r="4.5"/><circle cx="206" cy="52" r="4.5"/></g>
+            <circle cx="254" cy="64" r="7" fill="#fff" stroke="#005995" stroke-width="3"/>
+            <g font-size="10" fill="#667085" text-anchor="middle"><text x="14" y="124">W1</text><text x="62" y="124">W2</text><text x="110" y="124">W3</text><text x="158" y="124">W4</text><text x="206" y="124">W5</text><text x="254" y="124">W6</text></g>
+          </svg>
+        </div>
+        <div style="margin-top:auto;padding-bottom:22px"><div class="btn primary">Save week 6</div></div>
+      </div>
+    </div></div>
+    <p class="quote">"Not seeing results made me wonder whether the product was actually working."</p>
+    <p class="why">The mirror can't show slow change, but a count can. Bodywise's own stages are defined by strand count, so the number means something to her. It takes 30 seconds once a week, at a time she is already looking at her hair.</p>
+  </div>
+
+  <!-- 5 Progress -->
+  <div class="frame">
+    <div class="moment"><span class="n">5</span><span>Week 6 · doubt sets in</span></div>
+    <div class="phone"><div class="screen" style="background:var(--bg)">
+      <div class="status"><span>8:15</span><i></i><span>5G</span></div>
+      <div class="sec" style="padding-top:6px">
+        <div style="font-size:26px;font-weight:800;letter-spacing:-.03em">Progress</div>
+        <div style="background:#fff;border-radius:18px;padding:16px;margin-top:14px">
+          <div style="font-size:13px;font-weight:600;color:var(--green)">It is working</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin-top:4px">Hair fall is down from 140 to 85 strands since week 1.</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45">Keep the routine as it is. Bodywise puts baby hair at month 2, so look along your parting in daylight.</div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:12px;margin-top:10px">
+          <div style="position:relative;height:240px;border-radius:12px;overflow:hidden;background:#2b2420">
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 48% at 50% 55%,#4a3b31,#2b2420 72%)"></div>
+            <div style="position:absolute;left:50%;top:18%;bottom:22%;width:6px;margin-left:-3px;background:linear-gradient(#e8d2bf,#c9a98f);border-radius:3px"></div>
+            <div style="position:absolute;inset:0 50% 0 0;background:#0000001f"></div>
+            <div style="position:absolute;left:50%;top:18%;bottom:22%;width:4px;margin-left:-2px;background:linear-gradient(#d9bfa9,#b8977d);clip-path:inset(0 0 0 50%)"></div>
+            <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff"></div>
+            <div style="position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;color:var(--navy);font-weight:800">‹ ›</div>
+            <span style="position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;color:#fff;background:#00000080;padding:3px 8px;border-radius:6px">Week 1</span>
+            <span style="position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;color:#fff;background:#00000080;padding:3px 8px;border-radius:6px">Week 6</span>
+          </div>
+          <div class="row" style="margin-top:10px;padding:0 4px"><span style="font-size:14px;font-weight:600">Parting photos</span><span style="font-size:13px;font-weight:700;color:var(--blue)">Take week 6 photo</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progress</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M7 12h10"/></svg>Pack</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Help</div>
+      </div>
+    </div></div>
+    <p class="quote">"I saw no results, then realised it would take some months, and kept using it."</p>
+    <p class="why">Her own evidence, in plain words. The parting photo is shot with week 1 shown faintly on the camera so they line up, then compared with a slider. Photos never leave the phone.</p>
+  </div>
+
+  <!-- 6 Pack + expert -->
+  <div class="frame">
+    <div class="moment"><span class="n">6</span><span>Week 10 · tube feels light, still unsure</span></div>
+    <div class="phone"><div class="screen" style="background:var(--bg)">
+      <div class="status"><span>7:50</span><i></i><span>5G</span></div>
+      <div class="sec" style="padding-top:6px">
+        <div style="font-size:26px;font-weight:800;letter-spacing:-.03em">Your pack</div>
+        <div style="background:#fff;border-radius:18px;padding:16px;margin-top:14px;display:flex;gap:16px;align-items:center">
+          <div style="background:var(--sky);border-radius:14px;padding:10px 14px"><svg width="40" height="70" viewBox="0 0 100 150"><rect x="34" y="6" width="32" height="32" rx="8" fill="#101828"/><path d="M28 40h44v96a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="#fff"/><path d="M28 124h44v12a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="#005995" opacity=".9"/><path d="M28 40h44v96a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z" fill="none" stroke="#101828" stroke-width="3"/><circle cx="50" cy="40" r="9" fill="#d0d5dd" stroke="#101828" stroke-width="3"/></svg></div>
+          <div><div style="font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--red)">5 days</div><div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4">left at twice a day. Order <b style="color:var(--ink)">today</b> to allow 4 days for delivery.</div></div>
+        </div>
+        <div class="btn primary" style="margin-top:10px">Reorder on bebodywise.com</div>
+        <div style="font-size:13px;color:var(--blue);font-weight:600;text-align:center;margin-top:10px">I opened a new pack</div>
+        <div style="background:#fff;border-radius:18px;padding:16px;margin-top:18px">
+          <div style="font-size:13px;font-weight:600;color:var(--muted)">Need a second opinion?</div>
+          <div style="font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-top:4px">Take your numbers to a Bodywise expert</div>
+          <div style="background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;line-height:1.5;color:#344054;font-family:ui-monospace,Menlo,monospace">Roll-On Serum, week 10<br>Used 86% of days<br>Hair fall: 140 → 85 strands<br>Missed days: mostly weekends</div>
+          <div class="btn outline" style="margin-top:12px;height:46px">Copy and open Bodywise app</div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progress</div>
+        <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M7 12h10"/></svg>Pack</div>
+        <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Help</div>
+      </div>
+    </div></div>
+    <p class="quote">"With the opaque roll-on tube, it's hard to tell how much serum is left until it runs out mid-application."</p>
+    <p class="why">The reorder nudge comes before she runs out, not after. When she is unsure, her 10 weeks travel with her to the expert in the Bodywise app. Mosaic gets the repeat order and the app install it was missing from Nykaa and Instagram buyers.</p>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Bodywise Companion",
+  "short_name": "Companion",
+  "description": "Your first three months with a Be Bodywise product. Concept by Aryan Duggal for the Mosaic Fellowship.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f2f0",
+  "theme_color": "#005995",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

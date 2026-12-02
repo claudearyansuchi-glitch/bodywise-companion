@@ -50,6 +50,15 @@ The brief calls these "Underarm Roll-On" and "1% Salicylic Body Wash". Their rea
 ## Claims deliberately not used
 No percentages, "clinically proven" lines, or before and after claims. The pack page cites a clinical study figure, but this app does not repeat it, because the app is about the wait, not about selling results. "Uses per pack" is an estimate the person can edit, because the pages give volume, not a number of uses.
 
+## How the companion uses this (v6 design system)
+- **One brand colour.** Bodywise blue `#005995` fills the hero, the primary button and links. The yellow highlight `#FDDC69` is kept for moments that matter: month dots on the ring, the sample banner, the done check, "Coming up". Green and red only carry meaning (less hair fall, low pack).
+- **Type.** Geist and Geist Mono, a close public cousin of MiSans and Inter: tight, neutral, good numerals. Big tabular numbers for the day count and stats, so progress reads at a glance.
+- **Shape.** Their 8px button radius reads as e-commerce; a daily companion needs to feel softer and thumb-first, so buttons are 16px, cards 24px and the hero has a 36px bottom curve. Cards are white on a warm `#F2F2F0` wash, with no borders and no shadows.
+- **One job per screen.** The home screen shows one action (today's routine), three tiles that each open one sheet, and one weekly row. Everything else lives in bottom sheets that the phone's back gesture closes.
+- **Focus modes are dark.** The routine, camera and reel go full screen on near black so the content (the scalp map, the photo, the reel) is the only thing on screen, and it is easy on the eyes at 10 pm.
+- **Drawings, not stock.** Packs are see-through line drawings so she can picture the level that the opaque tube hides. Sample photos are procedural drawings and are labelled as such.
+- **Dark mode** swaps to a deep navy hero and a lighter blue for contrast. Reduced motion stops the reel animation and the burst.
+
 ## Links
 - Reorder: the real product pages above.
 - Expert chat: Be Bodywise on Google Play (`com.mosaicwellness.bebodywise`) or the App Store (`id6446192851`), chosen by device.
