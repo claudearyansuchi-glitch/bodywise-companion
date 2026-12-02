@@ -2,6 +2,8 @@
 
 A concept prototype by Aryan Duggal for the Mosaic Fellowship Builder Challenge. Not an official Bodywise product.
 
+**Live:** https://bebodywisee.netlify.app (open on a phone)
+
 Scan the QR code on a Be Bodywise pack and get a companion for the 90 days it takes the product to work. No login, no download, nothing leaves the phone.
 
 ## The problem
