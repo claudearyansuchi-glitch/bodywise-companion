@@ -1,10 +1,15 @@
 # Bodywise Companion
 
-A concept prototype by Aryan Duggal for the Mosaic Fellowship Builder Challenge. Not an official Bodywise product.
-
-**Live:** https://bebodywisee.netlify.app (open on a phone)
+**Be Bodywise customers don't quit the product. They quit the wait.**
 
 Scan the QR code on a Be Bodywise pack and get a companion for the 90 days it takes the product to work. No login, no download, nothing leaves the phone.
+
+### [Open the live app →](https://bebodywisee.netlify.app)
+Best on a phone. To see a full journey in one tap, choose **"Just looking? See week 6 with sample data"** on the first screen.
+
+![Bodywise Companion: home, guided routine, progress and time-lapse reel](docs/hero.png)
+
+<sub>A concept prototype by Aryan Duggal for the Mosaic Fellowship Builder Challenge. Not an official Bodywise product. Built with Claude Code.</sub>
 
 ## The problem
 Bodywise is honest that results take about 3 months. The gap is the middle of those 3 months. Five customer interviews kept showing the same four doubts:
@@ -44,6 +49,9 @@ Hair Growth Roll-On Serum, Biotin Hair Gummies, 6% AHA BHA Underarm Roll On and 
 - Pack length is an editable estimate, because the pages give volume, not number of uses.
 - Installable as a PWA. Works in dark mode, respects reduced motion, every tap target is at least 44px.
 - Vite, React, TypeScript, hand-written CSS, lucide icons, Geist type. About 70 KB gzipped.
+
+## How it got here
+The [`storyboard/`](storyboard) folder has the design rounds before the build (v3 to v6), including ideas that were dropped, such as counting hair strands, which nobody would actually do.
 
 ## Run it
 ```bash
